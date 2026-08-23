@@ -1,27 +1,81 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Creator — Viktor Router</title>
-  <style>
-    body{font:18px/1.45 system-ui,sans-serif;margin:0;background:#10131a;color:#edf2f7}
-    main{max-width:980px;margin:auto;padding:48px 28px} section{padding:34px 0;border-bottom:1px solid #374151}
-    h1{font-size:52px;margin:.1em 0} h2{color:#8bd5ca} table{border-collapse:collapse;width:100%}
-    th,td{text-align:left;padding:12px;border-bottom:1px solid #374151}.note{color:#f6c177}.muted{color:#aab2c0}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator — Viktor Challenge</title>
+<style>
+  :root{--violet:#6748FD;--navy:#150079;--peach:#FFBD9E;--ink:#0d0d1a;--paper:#fbfaff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);font-family:'Gellix','Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+  .slide{display:none;width:100vw;height:100vh;padding:6vh 7vw;background:var(--paper);color:var(--navy);flex-direction:column;justify-content:center}
+  .slide.active{display:flex}.slide.dark{background:var(--navy);color:var(--paper)}
+  h1{font-size:5vw;line-height:1.05;letter-spacing:-.02em}h2{font-size:3.1vw;margin-bottom:3vh;letter-spacing:-.01em}
+  p,li{font-size:1.55vw;line-height:1.45;max-width:72vw}.kicker{color:var(--violet);text-transform:uppercase;letter-spacing:.18em;font-size:1vw;font-weight:700;margin-bottom:2.2vh}
+  .dark .kicker{color:var(--peach)}.big{font-size:2.7vw;font-weight:700;color:var(--violet);margin:2vh 0}.dark .big{color:var(--peach)}
+  .cols{display:flex;gap:3vw;margin-top:2vh}.card{flex:1;border:2px solid var(--violet);border-radius:14px;padding:2.3vh 1.7vw}
+  .card h3{color:var(--violet);font-size:1.35vw;margin-bottom:1vh}.trace{font-size:1.25vw;line-height:1.4}
+  img.chart{max-height:66vh;max-width:86vw;object-fit:contain;border-radius:10px;box-shadow:0 8px 30px rgba(21,0,121,.15)}
+  .foot{position:fixed;bottom:2.5vh;right:7vw;font-size:.9vw;color:var(--violet);opacity:.7}
+  code{background:rgba(103,72,253,.1);padding:.1em .35em;border-radius:5px;font-size:.95em}
+</style>
 </head>
-<body><main>
-  <section><h1>Creator</h1><p>Cache-aware routing with an honest quality boundary</p>
-    <p class="muted">Rishav Ghosh · Nassib Aboud · Om Anant Kulkarni · Yuchao Xie</p></section>
-  <section><h2>What we route</h2><p>We reconstruct the sequence of model actions inside each logged request. Both routers stay within the original model family, retain the logged first model, and permit at most one later switch so a cheap call does not destroy the cache advantage.</p></section>
-  <section><h2>Two approaches, kept separate</h2><table><tr><th>Router</th><th>Decision</th><th>Best use</th></tr>
-    <tr><td>Heuristic</td><td>Switch only after explicit support and safety gates</td><td>Conservative submission result</td></tr>
-    <tr><td>Classifier</td><td>Minimize cost subject to predicted failure risk</td><td>Hypothesis for a randomized experiment</td></tr></table></section>
-  <section><h2>Held-out results</h2><table><tr><th>Router</th><th>Estimated saving</th><th>Switched rows</th></tr>
-    <tr><td>Heuristic</td><td>4.74%</td><td>36 / 1,000</td></tr>
-    <tr><td>Classifier</td><td>48.40%</td><td>591 / 1,000</td></tr></table>
-    <p class="note">These are estimated cost results. The classifier’s held-out logged-route AUC is 0.797, but no dataset row reveals the outcome of the route that did not run.</p></section>
-  <section><h2>What we can honestly claim</h2><p>We can measure logged execution failures, cache-aware cost, prediction calibration on the logged route, and policy support. We cannot claim that switched trajectories preserve semantic quality without paired outcomes or randomized deployment.</p></section>
-  <section><h2>Next experiment</h2><p>Randomize only supported, same-family switch candidates; record actual token usage, task success and latency; compare the heuristic, classifier and logged policy with confidence intervals.</p></section>
-</main></body></html>
+<body>
+
+<section class="slide dark active">
+  <div class="kicker">Viktor Challenge · TUM.ai · Build the Router</div>
+  <h1>Creator</h1>
+  <p class="big">4.74% lower estimated cost on held-out data</p>
+  <p>Save during stable work. Protect capability when uncertainty rises.</p>
+  <p style="margin-top:3vh">Rishav Ghosh · Nassib Aboud · Om Anant Kulkarni · Yuchao Xie</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Objective</div>
+  <h2>Do not pay for maximum capability on every step</h2>
+  <p>An AI employee performs routine and difficult steps inside the same task. We reduce cost on stable steps while avoiding a downgrade when the trace shows uncertainty.</p>
+  <p class="big">Route each step—not the whole job.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The signal</div>
+  <h2>A simple rule people can audit</h2>
+  <p>Use a cheaper same-family model only when there is enough evidence, no image, no recent tool failure, no repetition loop, and the full cache-aware cost is lower. Switch at most once.</p>
+  <div class="cols">
+    <div class="card"><h3>Cheap: held-out trace 20</h3><p class="trace">No error · no image · one repeated role · 269 target examples.<br><br><b>Claude Opus → Sonnet</b><br>Next call: $0.0495 → $0.0448.</p></div>
+    <div class="card"><h3>Strong: held-out trace 7</h3><p class="trace">A tool failure raises uncertainty, so the recovery guard blocks a downgrade.<br><br><b>Stay on Claude Opus</b><br>We postpone the experiment until the trace is stable.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The one chart</div>
+  <h2>Held-out cache-aware frontier</h2>
+  <img class="chart" src="results/heuristic/heldout/frontier.png" alt="Held-out cache-aware cost and quality scenario envelope">
+</section>
+
+<section class="slide">
+  <div class="kicker">Honesty</div>
+  <h2>What the data proves—and what it cannot</h2>
+  <ul style="list-style:none">
+    <li><b style="color:var(--violet)">Method —</b> We audit matched support and report observed tool-execution quality. The classifier additionally uses grouped calibration and inverse-propensity weighting.</li>
+    <li style="margin-top:2vh"><b style="color:var(--violet)">Cache trap —</b> Every switch is repriced as a cache reset. Without cache, the same heuristic route would cost 379.8% more than logged.</li>
+    <li style="margin-top:2vh"><b style="color:var(--violet)">Weakest point —</b> We never observe the result of the model that did not run. Therefore 4.74% is a repeated cost result—not proof of equal routed quality, and the chart is a scenario envelope rather than a confidence interval.</li>
+  </ul>
+</section>
+
+<section class="slide dark">
+  <div class="kicker">Close</div>
+  <h1 style="font-size:3.5vw">Conservative rules found repeatable savings</h1>
+  <p class="big">6.89% public · 4.74% held-out</p>
+  <p>One weakness: switched quality is unobserved. Next step: randomize supported same-family switches and measure task success, cost, and latency with confidence intervals.</p>
+</section>
+
+<div class="foot">Viktor challenge · TUM.ai</div>
+<script>
+  const s=[...document.querySelectorAll('.slide')];let i=0;
+  const show=n=>{s[i].classList.remove('active');i=(n+s.length)%s.length;s[i].classList.add('active')};
+  addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);if(e.key==='f')document.documentElement.requestFullscreen()});
+  addEventListener('click',()=>show(i+1));
+</script>
+</body>
+</html>
