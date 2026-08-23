@@ -6,7 +6,7 @@
 [![Tests](https://img.shields.io/badge/tests-unittest-2ea44f)](#testing)
 [![Status](https://img.shields.io/badge/status-research%20prototype-orange)](#limitations)
 
-CrumbRoute reconstructs multi-call agent trajectories from logged requests and decides whether a later call can move to a strictly cheaper model. It is intentionally conservative: routes stay within a model family, require evidence for the target model, avoid downgrades after failures or during repetitive recovery behavior, and hold an accepted route to preserve prompt-cache reuse.
+It reconstructs multi-call agent trajectories from logged requests and decides whether a later call can move to a strictly cheaper model. It is intentionally conservative: routes stay within a model family, require evidence for the target model, avoid downgrades after failures or during repetitive recovery behavior, and hold an accepted route to preserve prompt-cache reuse.
 
 ## Results
 
