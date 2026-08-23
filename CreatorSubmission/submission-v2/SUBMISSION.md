@@ -22,6 +22,56 @@ This package deliberately includes both approaches in separate folders:
 - `classifier/` learns a per-step failure-risk model, then chooses a same-family route with at most one switch.
 - `heuristic/` uses explicit safety rules (same family, support, error/repetition and image guards) before allowing one cheaper switch.
 
+## Four understandable heuristic rules
+
+These are the most useful rules we found for making a conservative routing decision. They are auditable safety rules, not proof that the switched model will achieve the same task quality.
+
+| Rule | Plain-language meaning |
+|---|---|
+| Evidence gate | Do not switch to a model unless it appears in at least 50 logged examples; we avoid trusting a model we have barely seen. |
+| Image guard | Do not switch when the request contains an image because we do not have enough evidence that the cheaper model handles images equally well. |
+| Recovery and repetition guard | Stay with the current model after a tool error or when the agent repeats the same kind of action four times; these are signs that the task is already struggling. |
+| Same-family, one-switch rule | Only move between models from the same family, keep the logged model for the first call, and switch at most once; this avoids tool incompatibility and repeated cache loss. |
+
+After these rules pass, a switch is made only when the cache-aware estimated cost of switching is lower than staying. The chosen model is then held for the rest of the trajectory.
+
+### Cache-related heuristics in the heuristic router
+
+| What the router does | Why it does this |
+|---|---|
+| Begin with the original model | The original model has already read the task history. Starting with another model would mean paying for that history again. |
+| Change models no more than once | Every change can lose the cost benefit of remembered context. Several changes usually cost more than they save. |
+| Change only when the total next-call cost is lower | A model with a cheaper listed price may still be expensive if it must read the whole task history again. The router includes that extra cost before deciding. |
+| Keep using the new model after a change | The new model gradually builds up its own remembered context. Changing again would throw away that benefit. |
+| Charge repeated and new text differently | Text the same model has already seen is cheaper to process than new text. The router estimates these two parts separately. |
+
+## Signals used to train the classifier
+
+Every input signal describes only what was known **before** the next model action. The classifier never sees the current action or its result when predicting its risk.
+
+| Training signal | Plain-language meaning |
+|---|---|
+| Step depth | How far the agent has progressed through the task. |
+| Prefix size | How much conversation and tool history the model must read so far. |
+| After an error | Whether the most recent tool call failed. |
+| Action uncertainty | How unpredictable the next kind of action has historically been in a similar situation. |
+| Available tools | How many tools the model can choose from. |
+| Prior tool calls | How many tool calls the agent has already made. |
+| Prior error rate | What fraction of earlier tool calls in this task failed. |
+| Reasoning share | How much of the previous trajectory was reasoning rather than acting or messaging. |
+| Cached share | How much of the current input can probably be read from cache. |
+| Steps since error | How long the agent has progressed without another failure. |
+| Prior timeouts | How many earlier tool calls timed out. |
+| Prior empty results | How many earlier tools returned nothing useful. |
+| Prior truncated results | How many earlier tool outputs were cut short because they were too large. |
+| Repetition streak | How many consecutive recent actions used the same kind of tool. |
+| Previous output size | Roughly how large the preceding model output was. |
+| Distinct tool roles | How many different kinds of work—such as reading, editing or running commands—the agent has used. |
+| Irreversible tool available | Whether the task offers a tool that can change files, run commands, send messages or submit work. |
+| Previous tool role | The category of the last action: shell, edit, read, image, wait, messaging, transfer, submit, UI, other or none. Raw tool names are deliberately removed so they do not reveal the model family. |
+
+The training target is a **composite failure label**: a step is marked as failed when the environment reports a structured error (for example, a non-zero exit code, timeout, `success: false`, error field or traceback), or when the trace indicates that a tool result was ignored or the model fabricated unsupported output. This target measures operational trace quality, not full semantic task success.
+
 ## Honest result
 
 The frozen classifier reports a large *estimated* opportunity, but it is not a measured quality win. It was trained only on public set 01, selected lambda `0.0` on that set, and then applied unchanged to held-out set 02.
