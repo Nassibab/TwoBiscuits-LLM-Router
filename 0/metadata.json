@@ -1,0 +1,194 @@
+{
+  "cli_version": "0.10.2",
+  "checkpoint_id": "01M0PWH6MBVYWN0WTT6B982S5T",
+  "session_id": "01a029cd-b251-7e01-b4e0-94a9c6aab219",
+  "strategy": "manual-commit",
+  "created_at": "2026-08-23T08:41:59.680339Z",
+  "branch": "users/rishavghosh/challenge",
+  "checkpoints_count": 16,
+  "save_step_count": 6,
+  "files_touched": [
+    "CreatorSubmission/Creator-classifier-and-heuristic-viktor-challenge.zip",
+    "CreatorSubmission/submission-v2/.gitignore",
+    "CreatorSubmission/submission-v2/SUBMISSION.md",
+    "CreatorSubmission/submission-v2/classifier/bridge.py",
+    "CreatorSubmission/submission-v2/classifier/costing.py",
+    "CreatorSubmission/submission-v2/classifier/labels.py",
+    "CreatorSubmission/submission-v2/classifier/ope.py",
+    "CreatorSubmission/submission-v2/classifier/pipeline.py",
+    "CreatorSubmission/submission-v2/classifier/recon.py",
+    "CreatorSubmission/submission-v2/classifier/requirements.txt",
+    "CreatorSubmission/submission-v2/classifier/riskmodel.py",
+    "CreatorSubmission/submission-v2/classifier/router.py",
+    "CreatorSubmission/submission-v2/classifier/routerx.py",
+    "CreatorSubmission/submission-v2/classifier/run_submission.py",
+    "CreatorSubmission/submission-v2/classifier/signals.py",
+    "CreatorSubmission/submission-v2/classifier/steps.py",
+    "CreatorSubmission/submission-v2/classifier/test_submission.py",
+    "CreatorSubmission/submission-v2/heuristic/baseline_router.py",
+    "CreatorSubmission/submission-v2/heuristic/build_provisional_frontier.py",
+    "CreatorSubmission/submission-v2/heuristic/cache_aware_router.py",
+    "CreatorSubmission/submission-v2/heuristic/cost_model.py",
+    "CreatorSubmission/submission-v2/heuristic/cost_model_v2.py",
+    "CreatorSubmission/submission-v2/heuristic/evaluate_router.py",
+    "CreatorSubmission/submission-v2/heuristic/load_trajectories.py",
+    "CreatorSubmission/submission-v2/heuristic/plot_frontier.py",
+    "CreatorSubmission/submission-v2/heuristic/quality_gate.py",
+    "CreatorSubmission/submission-v2/heuristic/test_cache_aware_router.py",
+    "CreatorSubmission/submission-v2/heuristic/test_evaluate_router.py",
+    "CreatorSubmission/submission-v2/heuristic/test_quality_gate.py",
+    "CreatorSubmission/submission-v2/models/classifier.joblib",
+    "CreatorSubmission/submission-v2/presentation.html",
+    "CreatorSubmission/submission-v2/results/classifier/experiment.json",
+    "CreatorSubmission/submission-v2/results/classifier/heldout/metrics.json",
+    "CreatorSubmission/submission-v2/results/classifier/heldout/routes.jsonl",
+    "CreatorSubmission/submission-v2/results/classifier/public/frontier.csv",
+    "CreatorSubmission/submission-v2/results/classifier/public/metrics.json",
+    "CreatorSubmission/submission-v2/results/classifier/public/routes.jsonl",
+    "CreatorSubmission/submission-v2/results/heuristic/heldout/evaluation.csv",
+    "CreatorSubmission/submission-v2/results/heuristic/heldout/frontier.csv",
+    "CreatorSubmission/submission-v2/results/heuristic/heldout/routes.jsonl",
+    "CreatorSubmission/submission-v2/results/heuristic/public/evaluation.csv",
+    "CreatorSubmission/submission-v2/results/heuristic/public/frontier.csv",
+    "CreatorSubmission/submission-v2/results/heuristic/public/frontier.png",
+    "CreatorSubmission/submission-v2/results/heuristic/public/routes.jsonl",
+    "CreatorSubmission/submission-v2/router/README.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-5.6-sol",
+  "turn_id": "0a4fa0431787",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 434555,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 19727767,
+    "output_tokens": 65647,
+    "api_call_count": 200
+  },
+  "session_metrics": {
+    "turn_count": 16
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-08-23T08:41:59.502849Z",
+    "agent_lines": 10024,
+    "agent_removed": 0,
+    "human_added": 62,
+    "human_modified": 6,
+    "human_removed": 0,
+    "total_committed": 10089,
+    "total_lines_changed": 10092,
+    "agent_percentage": 99.32619896948077,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 4142,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".agents/skills/address-findings/SKILL.md": 155,
+        ".agents/skills/explain/SKILL.md": 34,
+        ".agents/skills/recall/SKILL.md": 123,
+        ".agents/skills/replay/SKILL.md": 141,
+        ".agents/skills/review/SKILL.md": 220,
+        ".agents/skills/review/references/review-rules.md": 87,
+        ".agents/skills/search/SKILL.md": 105,
+        ".agents/skills/session-crosslink/SKILL.md": 141,
+        ".agents/skills/session-handoff/SKILL.md": 137,
+        ".agents/skills/session-to-skill/SKILL.md": 210,
+        ".agents/skills/teach/SKILL.md": 130,
+        ".agents/skills/using-entire/SKILL.md": 152,
+        ".agents/skills/what-happened/SKILL.md": 333,
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88,
+        "agent/skills/address-findings/SKILL.md": 148,
+        "agent/skills/explain/SKILL.md": 31,
+        "agent/skills/recall/SKILL.md": 121,
+        "agent/skills/replay/SKILL.md": 139,
+        "agent/skills/review/SKILL.md": 214,
+        "agent/skills/review/references/review-rules.md": 87,
+        "agent/skills/search/SKILL.md": 103,
+        "agent/skills/session-crosslink/SKILL.md": 139,
+        "agent/skills/session-handoff/SKILL.md": 135,
+        "agent/skills/session-to-skill/SKILL.md": 208,
+        "agent/skills/teach/SKILL.md": 128,
+        "agent/skills/using-entire/SKILL.md": 147,
+        "agent/skills/what-happened/SKILL.md": 325,
+        "skills-lock.json": 77
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 172,
+      "user_lines_removed": 0,
+      "agent_lines_added": 8265,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88
+      }
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 172,
+      "user_lines_removed": 0,
+      "agent_lines_added": 9304,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88
+      }
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 172,
+      "user_lines_removed": 0,
+      "agent_lines_added": 9304,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88
+      }
+    },
+    {
+      "checkpoint_number": 5,
+      "user_lines_added": 172,
+      "user_lines_removed": 0,
+      "agent_lines_added": 14010,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88
+      }
+    },
+    {
+      "checkpoint_number": 6,
+      "user_lines_added": 181,
+      "user_lines_removed": 0,
+      "agent_lines_added": 26142,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88,
+        "CreatorSubmission/submission-v2/SUBMISSION.md": 9
+      }
+    },
+    {
+      "checkpoint_number": 7,
+      "user_lines_added": 200,
+      "user_lines_removed": 3,
+      "agent_lines_added": 26177,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88,
+        "CreatorSubmission/submission-v2/SUBMISSION.md": 28
+      },
+      "user_removed_per_file": {
+        "CreatorSubmission/submission-v2/SUBMISSION.md": 3
+      }
+    }
+  ]
+}

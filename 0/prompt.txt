@@ -1,0 +1,77 @@
+so you haev access to the search skill from entire io right
+
+---
+
+is there an entire io skill called labs where we can use that to get the metrics like token usage time and other such metrics about the like each usage of claude code we do
+
+---
+
+could you look into this labs CLI are and what it can do our goal is to get metrics like token usage cost per task etc for the code agent like codex or claude code we are using
+
+---
+
+Can you see there is a new cost model that py created can we submit it directly on my branch and then create a PR to main
+
+---
+
+Can you just go through the evaluations we have done, the heuristics we have created and what insights we can learn from the heuristics, just run reflections on it and essentially see how we can run an experiment. So I'm running let's run an experiment just to see okay. How are we given the heuristics that we have? What did we really learn and How can we present it cause if we go through the notes ultimately we need to present this thing right? So could you give me a simple presentation of okay? What are the quality metrics we learn if we are honest? What are the challenges we found if we are honest? What are the cost of a metrics we used and what are the challenges found and for each one? Please try to be as simple as possible as as explaining to a lame and when writing what the heuristic is or even the metric is or else it is very complicated to explain so that is one thing and also maybe use a simple proper example that matches people who just understand what the trajectory means and you know how the Data it looks like so basically take some examples from the data Of course in a very brevity focused manner to explain how each heuristic looks like how each kind of insight gives us More benefits or more points something like that
+
+---
+
+No need to create a presentation for me, just give me a report of what we did so that I can understand
+
+---
+
+the image guard, the evidence gate and that's it. So I want you to look at these heuristics again because the thing is we only have these many rows to work with. So given that can we maybe do some research on what other people are thinking, current models are thinking and according to that come up with heuristics. Just do a research on this and especially what the frontier AI labs think on these particular things.
+
+---
+
+Can we run the submission skill and create the submission ship so that I can share the code?
+
+---
+
+curl -L -o trajectories_v1_02.jsonl.tar.gz https://ref.viktor.com/tumai-data-02 can we extract this data and run it? This is the held out validation set. Can we run it and see how the metrics are?
+
+---
+
+Can you give me the zip file? Where do you put it? The one that you created after the submission.
+
+---
+
+I cannot find it, could you open it in the file explorer or give me the entire file path maybe?
+
+---
+
+Tell me this thing, can you really brainstorm on this given the quality metric? I think you have all the slides and all the knowledge and whatever we're discussing on. What should be the other quality metrics we could have considered? Because apart from just considering all the tool calls need to work, there should be like completely and other things we could have measured. But was there given the data any other proper outcome signals we could have measured? do a proper deep research.
+
+---
+
+See, try adding these quality metrics to the quality gate and see if the router improves both in the train set and the held out set. It is the new dataset.
+
+---
+
+No need, we did not get anything. So now in the folder called classifier, I think you will find all the other Python files with the classifier metrics, the classifier router that we are going to do. Can you go through it, understand what it is doing and then see how we can create the submission file with it. If there are any questions you need answered, ask me and then we will execute.
+
+---
+
+I omit both the classifier and the heuristic model, right? Not just the classifier specifically in different folders.
+
+---
+
+yup
+
+---
+
+Name	Email	Role
+rishav ghosh (You)	rishavghosh605@gmail.com	Teamspace owner
+Nassib Aboud	nassib.aboud@hm.edu	Teamspace member
+SEMEA142 Om Anant Kulkarni	om.kulkarni@tum.de	Teamspace member
+Yuchao Xie	yuchaodeboer@icloud.com so, just add the name and emails to the zip file as well. The way the submission skill demands it and here just make that small change.
+
+---
+
+Did we use the submission skill given in the victor file, the submit skill from the victor export files?
+
+---
+
+yes please do that
