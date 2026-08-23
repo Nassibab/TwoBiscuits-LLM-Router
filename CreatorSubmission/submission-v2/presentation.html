@@ -25,48 +25,48 @@
 <section class="slide dark active">
   <div class="kicker">Viktor Challenge · TUM.ai · Build the Router</div>
   <h1>Creator</h1>
-  <p class="big">4.74% lower estimated cost on held-out data</p>
-  <p>Save during stable work. Protect capability when uncertainty rises.</p>
+  <p class="big">48.40% classifier opportunity · 4.74% conservative route</p>
+  <p>The learned model finds the upside. The heuristic shows what we can defend today.</p>
   <p style="margin-top:3vh">Rishav Ghosh · Nassib Aboud · Om Anant Kulkarni · Yuchao Xie</p>
 </section>
 
 <section class="slide">
   <div class="kicker">Objective</div>
-  <h2>Do not pay for maximum capability on every step</h2>
-  <p>An AI employee performs routine and difficult steps inside the same task. We reduce cost on stable steps while avoiding a downgrade when the trace shows uncertainty.</p>
-  <p class="big">Route each step—not the whole job.</p>
+  <h2>Learn when an AI employee needs more capability</h2>
+  <p>An AI employee performs routine and difficult steps inside the same task. We learn operational risk from its trace, then trade predicted risk against the full cache-aware cost.</p>
+  <p class="big">Route the trajectory—not just the prompt.</p>
 </section>
 
 <section class="slide">
   <div class="kicker">The signal</div>
-  <h2>A simple rule people can audit</h2>
-  <p>Use a cheaper same-family model only when there is enough evidence, no image, no recent tool failure, no repetition loop, and the full cache-aware cost is lower. Switch at most once.</p>
+  <h2>Five signals become one predicted risk</h2>
+  <p>The classifier looks at step depth, the last tool error, prior error rate, repeated actions, and reusable cached context. It compares model routes within one family and permits at most one switch.</p>
   <div class="cols">
-    <div class="card"><h3>Cheap: held-out trace 20</h3><p class="trace">No error · no image · one repeated role · 269 target examples.<br><br><b>Claude Opus → Sonnet</b><br>Next call: $0.0495 → $0.0448.</p></div>
-    <div class="card"><h3>Strong: held-out trace 7</h3><p class="trace">A tool failure raises uncertainty, so the recovery guard blocks a downgrade.<br><br><b>Stay on Claude Opus</b><br>We postpone the experiment until the trace is stable.</p></div>
+    <div class="card"><h3>Classifier: held-out trace 0</h3><p class="trace">Start on GPT Terra, then choose GPT Luna for the remaining 13 steps.<br><br><b>Result across 1,000 traces</b><br>$303.76 → $156.74 estimated cost.</p></div>
+    <div class="card"><h3>Heuristic safety layer</h3><p class="trace">When there is an image, recent tool error, repetition loop, weak evidence, or a cache penalty, keep the original model.<br><br><b>Conservative held-out result</b><br>4.74% estimated saving.</p></div>
   </div>
 </section>
 
 <section class="slide">
   <div class="kicker">The one chart</div>
-  <h2>Held-out cache-aware frontier</h2>
-  <img class="chart" src="results/heuristic/heldout/frontier.png" alt="Held-out cache-aware cost and quality scenario envelope">
+  <h2>Classifier held-out predicted frontier</h2>
+  <img class="chart" src="results/classifier/heldout/frontier.png" alt="Classifier held-out predicted cost and operational-quality frontier">
 </section>
 
 <section class="slide">
   <div class="kicker">Honesty</div>
   <h2>What the data proves—and what it cannot</h2>
   <ul style="list-style:none">
-    <li><b style="color:var(--violet)">Method —</b> We audit matched support and report observed tool-execution quality. The classifier additionally uses grouped calibration and inverse-propensity weighting.</li>
-    <li style="margin-top:2vh"><b style="color:var(--violet)">Cache trap —</b> Every switch is repriced as a cache reset. Without cache, the same heuristic route would cost 379.8% more than logged.</li>
-    <li style="margin-top:2vh"><b style="color:var(--violet)">Weakest point —</b> We never observe the result of the model that did not run. Therefore 4.74% is a repeated cost result—not proof of equal routed quality, and the chart is a scenario envelope rather than a confidence interval.</li>
+    <li><b style="color:var(--violet)">Method —</b> Train on public 01 with grouped calibration and inverse-propensity weighting; freeze the model; evaluate once on held-out 02.</li>
+    <li style="margin-top:2vh"><b style="color:var(--violet)">What 48.40% means —</b> Estimated cost falls from $303.76 to $156.74 across 1,000 held-out traces. The classifier predicts 74 fewer operational failures than the logged route.</li>
+    <li style="margin-top:2vh"><b style="color:var(--violet)">Weakest point —</b> The selected trade-off is λ=0 because the cheapest public route was also predicted no worse. That prediction can reflect selection bias: we never observe the model that did not run. The chart is predicted—not an observed outcome or confidence interval.</li>
   </ul>
 </section>
 
 <section class="slide dark">
   <div class="kicker">Close</div>
-  <h1 style="font-size:3.5vw">Conservative rules found repeatable savings</h1>
-  <p class="big">6.89% public · 4.74% held-out</p>
+  <h1 style="font-size:3.5vw">A learned ceiling and a defensible floor</h1>
+  <p class="big">48.40% classifier · 4.74% heuristic</p>
   <p>One weakness: switched quality is unobserved. Next step: randomize supported same-family switches and measure task success, cost, and latency with confidence intervals.</p>
 </section>
 
