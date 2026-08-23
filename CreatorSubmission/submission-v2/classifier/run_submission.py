@@ -52,6 +52,15 @@ def tune(router: ModelRouter) -> tuple[float, list[dict]]:
     return float(chosen["lam"]), frontier
 
 
+def sweep(router: ModelRouter) -> list[dict]:
+    """Evaluate the already-frozen policy over the declared lambda grid."""
+    return [
+        {key: value for key, value in router.route(lam, policy="1switch").items()
+         if key != "routes"}
+        for lam in LAMBDAS
+    ]
+
+
 def write_routes(router: ModelRouter, lam: float, path: Path) -> dict:
     result = router.route(lam, policy="1switch")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -111,7 +120,9 @@ def main() -> None:
     # This is deliberately load+transform, never fit: validation cannot alter
     # the classifier, support gate, or selected public-data lambda.
     heldout = ModelRouter.load(model_path, args.heldout_export)
-    heldout_metrics = write_result(heldout, lam, Path(args.output_root) / "heldout")
+    heldout_metrics = write_result(
+        heldout, lam, Path(args.output_root) / "heldout", sweep(heldout)
+    )
     manifest = {
         "selected_lambda": lam,
         "selection_rule": "minimum public predicted cost with no predicted quality degradation",
