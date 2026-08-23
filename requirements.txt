@@ -1,0 +1,2 @@
+# Required only for rendering results/frontier.png.
+Pillow>=11.0,<13

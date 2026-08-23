@@ -1,0 +1,14 @@
+point_type,policy,adopt_fraction,adopted_rows,candidate_rows,calls_changed,estimated_input_cost_usd,saving_vs_logged_pct,observed_logged_Y_execution,quality_estimate,quality_optimistic_scenario,quality_pessimistic_scenario,quality_status,ranking_rule
+adoption_sweep,cache_quality_gate,0.0,0,41,0,259.348350,0.0000,0.692000,,0.692000,0.692000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.1,4,41,173,252.513937,2.6352,0.692000,,0.692000,0.692000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.2,8,41,268,248.757707,4.0836,0.692000,,0.692000,0.691000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.3,12,41,369,246.298151,5.0319,0.692000,,0.692000,0.690000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.4,16,41,432,244.666901,5.6609,0.692000,,0.692000,0.688000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.5,20,41,491,243.640498,6.0567,0.692000,,0.692000,0.686000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.6,25,41,564,242.673953,6.4293,0.692000,,0.692000,0.683000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.7,29,41,605,242.220956,6.6040,0.692000,,0.692000,0.681000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.8,33,41,635,241.899089,6.7281,0.692000,,0.692000,0.679000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,0.9,37,41,662,241.630855,6.8315,0.692000,,0.692000,0.676000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+adoption_sweep,cache_quality_gate,1.0,41,41,685,241.468204,6.8943,0.692000,,0.692000,0.673000,scenario_envelope_not_estimate,descending estimated row-level dollar saving
+reference,logged,,0,0,0,259.348350,0.0000,0.692000,0.692000,0.692000,0.692000,observed_reference,logged policy reference
+reference,starter_baseline_v2,,268,268,1494,234.250064,9.6774,0.692000,,0.692000,0.461000,scenario_envelope_not_estimate,starter baseline reference

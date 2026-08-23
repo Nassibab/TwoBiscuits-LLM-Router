@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creator — Viktor Router</title>
+  <style>
+    body { font: 18px/1.5 system-ui, sans-serif; max-width: 900px; margin: 48px auto; padding: 0 24px; color: #172033; }
+    section { margin: 64px 0; }
+    h1 { font-size: 48px; } h2 { font-size: 32px; }
+    .number { font-size: 64px; font-weight: 750; color: #3157d5; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ccd3df; }
+    .warning { padding: 18px; background: #fff3cd; border-left: 5px solid #d29b00; }
+  </style>
+</head>
+<body>
+  <section><h1>A conservative, cache-aware model router</h1><p>Creator · Viktor Challenge</p></section>
+  <section><h2>The result</h2><div class="number">6.9%</div><p>estimated input-cost saving on public data, with 41 of 1,000 rows switched.</p></section>
+  <section><h2>The policy</h2><ol><li>Stay within model family.</li><li>Require target evidence.</li><li>Do not downgrade after failure or during a repeat streak.</li><li>Hold the route after one switch to preserve cache.</li></ol></section>
+  <section><h2>Cost comparison</h2><table><tr><th>Policy</th><th>Estimated cost</th><th>Saving</th></tr><tr><td>Logged</td><td>$259.35</td><td>—</td></tr><tr><td>Starter baseline</td><td>$234.25</td><td>9.7%</td></tr><tr><td>Quality-gated</td><td>$241.47</td><td>6.9%</td></tr></table></section>
+  <section><h2>The cache is the economic result</h2><p>The routed cost rises to $1,242.95 in the no-cache sensitivity scenario. Frequent switching can erase model-price savings.</p></section>
+  <section><h2>The honest limitation</h2><p class="warning">Routed semantic quality is not identified. Only 18 of 41 switched rows had matched support, so the quality estimate is intentionally blank.</p></section>
+</body>
+</html>
