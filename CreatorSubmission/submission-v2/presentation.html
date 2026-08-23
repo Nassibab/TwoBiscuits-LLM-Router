@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creator — Viktor Router</title>
+  <style>
+    body{font:18px/1.45 system-ui,sans-serif;margin:0;background:#10131a;color:#edf2f7}
+    main{max-width:980px;margin:auto;padding:48px 28px} section{padding:34px 0;border-bottom:1px solid #374151}
+    h1{font-size:52px;margin:.1em 0} h2{color:#8bd5ca} table{border-collapse:collapse;width:100%}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #374151}.note{color:#f6c177}.muted{color:#aab2c0}
+  </style>
+</head>
+<body><main>
+  <section><h1>Creator</h1><p>Cache-aware routing with an honest quality boundary</p>
+    <p class="muted">Rishav Ghosh · Nassib Aboud · Om Anant Kulkarni · Yuchao Xie</p></section>
+  <section><h2>What we route</h2><p>We reconstruct the sequence of model actions inside each logged request. Both routers stay within the original model family, retain the logged first model, and permit at most one later switch so a cheap call does not destroy the cache advantage.</p></section>
+  <section><h2>Two approaches, kept separate</h2><table><tr><th>Router</th><th>Decision</th><th>Best use</th></tr>
+    <tr><td>Heuristic</td><td>Switch only after explicit support and safety gates</td><td>Conservative submission result</td></tr>
+    <tr><td>Classifier</td><td>Minimize cost subject to predicted failure risk</td><td>Hypothesis for a randomized experiment</td></tr></table></section>
+  <section><h2>Held-out results</h2><table><tr><th>Router</th><th>Estimated saving</th><th>Switched rows</th></tr>
+    <tr><td>Heuristic</td><td>4.74%</td><td>36 / 1,000</td></tr>
+    <tr><td>Classifier</td><td>48.40%</td><td>591 / 1,000</td></tr></table>
+    <p class="note">These are estimated cost results. The classifier’s held-out logged-route AUC is 0.797, but no dataset row reveals the outcome of the route that did not run.</p></section>
+  <section><h2>What we can honestly claim</h2><p>We can measure logged execution failures, cache-aware cost, prediction calibration on the logged route, and policy support. We cannot claim that switched trajectories preserve semantic quality without paired outcomes or randomized deployment.</p></section>
+  <section><h2>Next experiment</h2><p>Randomize only supported, same-family switch candidates; record actual token usage, task success and latency; compare the heuristic, classifier and logged policy with confidence intervals.</p></section>
+</main></body></html>
