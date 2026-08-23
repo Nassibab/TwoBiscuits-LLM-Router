@@ -1,0 +1,22 @@
+{
+  "rows": 1000,
+  "steps": 15870,
+  "observed_failures": 1748,
+  "observed_failure_rate": 0.11014492753623188,
+  "predicted_logged_failures": 1999.686477121185,
+  "logged_cost_usd": 303.7553425399998,
+  "logged_brier": 0.08642229452733217,
+  "logged_ece": 0.015859261318290397,
+  "logged_auc": 0.7967429019168364,
+  "route": {
+    "policy": "1switch",
+    "lam": 0.0,
+    "budget": null,
+    "cost": 156.7399872199999,
+    "expected_failures": 1925.6449763605478,
+    "switches": 591,
+    "cost_per_success": 0.011240389889262231,
+    "saving_vs_logged": 0.4839926570201486,
+    "predicted_failure_delta_vs_logged": -74.04150076063706
+  }
+}
